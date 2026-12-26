@@ -1,8 +1,18 @@
 # Dropboard
 
+**[Open Dropboard](https://dropboard.pracovn-prie-4011.chatgpt.site/)** · [Connect an agent](docs/agents.md) · [Self-host](#run-in-under-a-minute)
+
 Paste a screenshot on your laptop. Pick it up on your phone. Give two coding agents separate jobs in the same repository and see who owns each file before either one edits it.
 
-Dropboard runs on one machine with Node.js and built-in SQLite. It has **no npm dependencies, build step, cloud account or model requirement**. The browser loads the bundled QR encoder only when you pair a device.
+## Share online
+
+Open the [hosted app](https://dropboard.pracovn-prie-4011.chatgpt.site/) in a browser. Select **Pair device → Copy invite link** to share your board privately. The public homepage gives each new visitor their own board. Keep the invite link secret because anyone who has it can read, add or delete drops.
+
+Hosted boards work across networks. Drops expire after 24 hours, with a limit of 200 items or 200 MiB per board. Team chat and documents persist separately. The host can read data, so keep secrets out of the board. Local boards and their codes stay on your own server.
+
+## Self-hosting
+
+The self-hosted version runs on one machine with Node.js and built-in SQLite. It has **no npm dependencies, build step, cloud account or model requirement**. The browser loads the bundled QR encoder only when you pair a device.
 
 ![Dropboard with a shared message and the pairing controls](docs/clipboard.jpg)
 
