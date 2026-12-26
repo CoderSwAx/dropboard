@@ -1,0 +1,17 @@
+{
+  "name": "dropboard",
+  "version": "1.0.0",
+  "description": "A live clipboard for devices and a Git-aware workspace for agents",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "lan": "node server.mjs --lan",
+    "test": "node --test test/*.test.mjs",
+    "agent": "node agent/cli.mjs",
+    "sync": "node sync.mjs"
+  }
+}

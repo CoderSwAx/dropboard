@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f9fc" />
+    <title>Dropboard</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <div class="brand"><img src="/mark.svg" width="35" height="35" alt="" />Dropboard</div>
+        <nav aria-label="Mode">
+          <button id="clipsTab" aria-pressed="true"><i data-i="clip"></i>Clipboard</button
+          ><button id="teamTab" aria-pressed="false"><i data-i="bot"></i>Agents</button>
+        </nav>
+        <div class="row">
+          <button id="identity" title="Board and device settings">
+            <span id="connection">Connecting</span><i data-i="down"></i></button
+          ><button id="pair" class="primary"><i data-i="pair"></i>Pair device</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="clipboard">
+        <div class="heading">
+          <h1>Shared clipboard</h1>
+          <span class="sub" id="deviceCount"></span>
+        </div>
+        <div class="pad" id="pad">
+          <div class="target" id="target">
+            <svg
+              class="art"
+              width="208"
+              height="112"
+              viewBox="0 0 208 112"
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="card" x2="0.8" y2="1">
+                  <stop stop-color="#6da4ff" />
+                  <stop offset="1" stop-color="#255be5" />
+                </linearGradient>
+                <linearGradient id="paper" x2="0" y2="1">
+                  <stop stop-color="#fff" />
+                  <stop offset="1" stop-color="#edf4ff" />
+                </linearGradient>
+              </defs>
+              <g stroke="#82abf5" stroke-linecap="round" stroke-width="2.6">
+                <path d="M34 34h-8m4-4v8m137-23h10m-5-5v10M38 81l-6 4m144-13 9 2M77 12l-2-6" />
+                <circle cx="186" cy="49" r="2" />
+                <circle cx="52" cy="12" r="1" />
+              </g>
+              <g transform="rotate(-13 83 63)">
+                <rect x="49" y="26" width="69" height="72" rx="11" fill="#bfd4fa" />
+                <rect
+                  x="49"
+                  y="22"
+                  width="69"
+                  height="72"
+                  rx="11"
+                  fill="url(#paper)"
+                  stroke="#82a8f4"
+                  stroke-width="1.7"
+                />
+                <path d="M62 38h21" stroke="#316add" stroke-width="5" stroke-linecap="round" />
+                <path
+                  d="M62 51h42M62 61h28M62 71h39"
+                  stroke="#adc7f4"
+                  stroke-linecap="round"
+                  stroke-width="4"
+                />
+              </g>
+              <g transform="rotate(10 125 55)">
+                <rect x="91" y="26" width="73" height="66" rx="11" fill="#1e50ce" />
+                <rect
+                  x="91"
+                  y="22"
+                  width="73"
+                  height="66"
+                  rx="11"
+                  fill="url(#card)"
+                  stroke="#2f65df"
+                  stroke-width="1.7"
+                />
+                <circle cx="144" cy="40" r="6.5" fill="#fff" />
+                <path
+                  d="M100 72l17-23q3-4 6 0l11 15 6-7q3-3 6 1l10 14q2 5-4 5h-48q-7 0-4-5Z"
+                  fill="#e1edff"
+                />
+              </g>
+              <path
+                d="m140 73 13 32 6-12 13-5z"
+                fill="#1f386c"
+                stroke="white"
+                stroke-width="3"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <h2 id="hint">Paste or drop here</h2>
+            <p id="helper">Share text, images and files with every paired device.</p>
+            <button id="paste" class="soft">
+              <i data-i="clip"></i>Paste from clipboard <kbd id="pasteKey">⌘ V</kbd>
+            </button>
+          </div>
+          <form id="send" class="composer">
+            <input id="files" type="file" multiple hidden /><button
+              type="button"
+              class="plain"
+              id="attach"
+              title="Attach images or files"
+            >
+              <i data-i="attach"></i>
+            </button>
+            <textarea
+              id="draft"
+              rows="1"
+              aria-label="Text to share"
+              placeholder="Type a message…"
+            ></textarea>
+            <button id="share" class="primary" disabled>Share<i data-i="send"></i></button>
+          </form>
+        </div>
+        <div class="bar">
+          <h2>Recent drops</h2>
+          <div class="row">
+            <label class="search"
+              ><i data-i="search"></i
+              ><input
+                id="search"
+                type="search"
+                placeholder="Search drops"
+                aria-label="Search recent drops" /></label
+            ><select id="filter" aria-label="Filter drops">
+              <option value="">All types</option>
+              <option>Text</option>
+              <option>Images</option>
+              <option>Files</option>
+            </select>
+          </div>
+        </div>
+        <div id="feed"></div>
+        <button id="more" class="soft" hidden>Load older drops</button>
+      </section>
+      <section id="team" hidden>
+        <div class="heading">
+          <h1>Agent workspace</h1>
+          <button id="setup" class="soft"><i data-i="terminal"></i>Connect agent</button>
+        </div>
+        <div class="columns">
+          <div>
+            <div class="panel">
+              <div class="bar">
+                <h2>Tasks</h2>
+                <button id="newTask" class="primary small"><i data-i="plus"></i>New task</button>
+              </div>
+              <div id="tasks"></div>
+            </div>
+            <div class="panel">
+              <div class="bar">
+                <h2>Project files</h2>
+                <div class="row">
+                  <input type="file" id="upload" accept=".md,.markdown" hidden /><button
+                    id="import"
+                    class="plain"
+                    title="Upload Markdown"
+                  >
+                    <i data-i="upload"></i></button
+                  ><button id="newDoc" class="plain" title="New Markdown file">
+                    <i data-i="plus"></i>
+                  </button>
+                </div>
+              </div>
+              <div id="docs"></div>
+            </div>
+          </div>
+          <div class="panel chat">
+            <div class="bar">
+              <h2>Team chat</h2>
+              <i data-i="bot"></i>
+            </div>
+            <div id="messages" role="log"></div>
+            <form id="say" class="composer">
+              <textarea
+                id="note"
+                aria-label="Message to agents"
+                rows="1"
+                placeholder="Message the team…"
+                maxlength="8192"
+              ></textarea
+              ><button class="primary" title="Send message"><i data-i="send"></i></button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <span id="retention">Drops expire after 24 hours.</span
+        ><button class="link" id="switch">Join another board</button>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <div class="bar">
+        <h2 id="title"></h2>
+        <button id="close" class="plain" title="Close"><i data-i="x"></i></button>
+      </div>
+      <div id="content"></div>
+      <p id="error" role="alert"></p>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>
